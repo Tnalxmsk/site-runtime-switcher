@@ -1,0 +1,26 @@
+{
+  "name": "site-runtime-switcher",
+  "version": "1.0.0",
+  "description": "Chrome extension for switching viewport meta tags and User-Agent rules.",
+  "packageManager": "pnpm@10.30.2",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.1.38",
+    "esbuild": "^0.27.4",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.4.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.57.1"
+  },
+  "private": true
+}
