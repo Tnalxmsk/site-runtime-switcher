@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>사이트 뷰포트 &amp; User-Agent 전환기</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="hero">
+        <p class="eyebrow">MV3 런타임 제어</p>
+        <h1>사이트 뷰포트 &amp; User-Agent 전환기</h1>
+        <p class="hero-copy">
+          현재 페이지의 viewport 메타 태그를 확인하고 수정하거나, 요청 User-Agent를 전환하고 현재
+          컨텍스트를 기본 상태로 되돌릴 수 있습니다.
+        </p>
+      </header>
+
+      <section class="panel">
+        <p class="section-label">현재 호스트</p>
+        <div class="hostname-row">
+          <span id="hostname" class="hostname">불러오는 중...</span>
+        </div>
+        <p id="page-note" class="muted"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">뷰포트</p>
+            <h2>Meta Viewport 태그</h2>
+          </div>
+          <button id="viewport-refresh" class="ghost-button" type="button">새로 읽기</button>
+        </div>
+        <div id="viewport-status" class="pill">불러오는 중...</div>
+        <p id="viewport-details" class="muted"></p>
+        <p class="muted">
+          viewport 태그는 바로 수정되지만, 화면 변화는 모바일 레이아웃이나 반응형 모드에서 더
+          또렷하게 보이는 경우가 많습니다. 데스크톱 창에서는 값이 바뀌어도 시각적 차이가 거의 없을
+          수 있습니다.
+        </p>
+        <label class="field">
+          <span>initial-scale 값</span>
+          <textarea id="viewport-input" rows="4"></textarea>
+        </label>
+        <div class="button-row">
+          <button id="viewport-apply" class="primary-button" type="button">추가 / 수정</button>
+          <button id="viewport-delete" class="ghost-button" type="button">삭제</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">User-Agent</p>
+            <h2>요청 헤더 오버라이드</h2>
+          </div>
+        </div>
+        <p class="notice">
+          User-Agent 변경은 앞으로 발생하는 네트워크 요청에 적용됩니다. 현재 열린 페이지에는 즉시
+          반영되지 않을 수 있으니, 적용 후에는 새로고침하거나 다시 이동해서 확인하는 것이 가장
+          정확합니다.
+        </p>
+        <p class="muted">
+          일부 사이트는 User-Agent 헤더뿐 아니라 Client Hints, 런타임 체크, 기능 탐지까지 함께
+          사용합니다. 그래서 헤더는 바뀌어도 실제 사이트 동작은 부분적으로만 달라질 수 있습니다.
+        </p>
+
+        <label class="field">
+          <span>프리셋</span>
+          <select id="ua-preset"></select>
+        </label>
+
+        <div id="ua-custom-wrap" class="field" hidden>
+          <span>사용자 지정 User-Agent</span>
+          <textarea id="ua-custom" rows="4"></textarea>
+        </div>
+
+        <fieldset class="scope-group">
+          <legend>적용 범위</legend>
+          <label class="scope-option">
+            <input id="scope-tab" type="radio" name="scope" value="tab" checked />
+            <span>현재 탭</span>
+          </label>
+          <label class="scope-option">
+            <input id="scope-domain" type="radio" name="scope" value="domain" />
+            <span>현재 도메인</span>
+          </label>
+        </fieldset>
+
+        <p id="scope-info" class="muted"></p>
+        <div class="state-card">
+          <p class="section-label">현재 탭 적용 상태</p>
+          <p id="active-tab-ua" class="state-copy"></p>
+        </div>
+        <div class="state-card">
+          <p class="section-label">현재 도메인 적용 상태</p>
+          <p id="active-domain-ua" class="state-copy"></p>
+        </div>
+
+        <div class="button-row">
+          <button id="ua-apply" class="primary-button" type="button">UA 적용</button>
+          <button id="ua-reset" class="ghost-button" type="button">선택 범위 초기화</button>
+        </div>
+      </section>
+
+      <section class="panel danger-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">초기화</p>
+            <h2>현재 컨텍스트</h2>
+          </div>
+        </div>
+        <p class="muted">
+          현재 페이지의 viewport 태그를 제거하고, 현재 탭에만 적용된 UA 규칙과 현재 호스트에 연결된
+          도메인 규칙을 함께 지웁니다. 테스트 중 상태가 꼬였을 때 기본값으로 되돌리는 용도로
+          사용하면 됩니다.
+        </p>
+        <button id="reset-all" class="danger-button" type="button">전부 기본값으로 초기화</button>
+      </section>
+
+      <footer id="status" class="status-bar" data-tone="info">준비됨</footer>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
